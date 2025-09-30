@@ -1,0 +1,35 @@
+<?php
+/* Neste arquivo teremos todas as funções que serão usadas para manipulação (CRUD) de Fornecedores em nosso sistema e banco de dados. */
+
+//Acessando o script de conexão ao BD
+require_once "../conecta.php";
+
+//Retornará um array associativo com os fornecedores
+function buscarFornecedores($conexao){
+    //Montamos o comando SQL para a consulta
+    $sql = "SELECT * FROM fornecedores ORDER BY nome";
+
+    //Executamos o comando e guardamos o resultado da consulta
+    $consulta = $conexao->query($sql);
+
+    //Retornamos o resultado em formato de Array Associativo
+    return $consulta->fetchAll();
+}
+
+
+
+
+/* Recebe o nome de um novo fornecedor e insere no BD */ 
+function inserirFornecedor($conexao, $nome){
+    /* montando o comando SQL de INSERT e aplicando um "named parameter (parametro nomeado)". Um parametro nomeado nada mais é do que reservar um espaço para atribuir um valor ao comando. */
+    $sql = "INSERT INTO fornecedores (nome) VALUES(:nome)";
+}
+
+
+
+
+
+
+
+
+
