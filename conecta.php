@@ -1,29 +1,29 @@
 <?php
-/* script de conexão de banco de dados
-Este arquivo é responsavel por permitir a comunicação entre seu site/projeto e o servidor MySQL*/
+/* Script de conexão ao servidor de banco de dados 
+Este arquivo é o responsável por permitir a comunicação entre
+seu site/projeto e o servidor MySQL. */
 
-$servidor ="localhost"; // padrão no XAMPP
+// Parâmetros para conexão
+$servidor = "localhost"; // padrão no XAMPP
 $banco = "flybynight_lucas";
-$usuario = "root"; //padrao no XAMPP
-$senha = ""; //padrao no XAMPPP
+$usuario = "root"; // padrão no XAMPP
+$senha = ""; // padrão no XAMPP
 
-
-/*Bloco condicional relacionado a verificações de erro*/ 
+/* try/catch
+Bloco condicional relacionado a verificações de erro */
 try {
+    // Criando um objeto de conexão usando a classe PDO (driver de acesso a BD)
     $conexao = new PDO(
-        "mysql:host=$servidor;dbname=$banco;charset=utf8", $usuario, $senha
-);
+        "mysql:host=$servidor;dbname=$banco;charset=utf8", 
+        $usuario, $senha
+    );
 
-    //habilitando a exibição de erros
-    $conexao -> setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+    // Habilitando a exibição de erros
+    $conexao->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
 
-    //Configurando o modo de busca de dados para o formato Array Associativo
-    $conexao -> setAttribute(PDO::ATTR_DEFAULT_FETCH_MODE, PDO::FETCH_ASSOC);
+    // Configurando o modo de busca de dados para o formato ARRAY ASSOCIATIVO
+    $conexao->setAttribute(PDO::ATTR_DEFAULT_FETCH_MODE, PDO::FETCH_ASSOC);
 } catch(PDOException $erro){
-    die("Erro ao conectar: ". $erro->getMessage());
-};
+    die("Erro ao conectar: ".$erro->getMessage());
+}
 
-
-
-
-?>
