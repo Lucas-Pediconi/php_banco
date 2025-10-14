@@ -5,7 +5,7 @@ require_once "../src/produto_crud.php";
 
 
 
-if( $_SERVER['REQUEST_METHOD'] === 'POST' ){
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     // Então vamos pegar o valor do campo chamado nome (via atributo NAME)
     $nome_produto = $_POST['nome'];
     $desc_produto = $_POST['descricao'];
