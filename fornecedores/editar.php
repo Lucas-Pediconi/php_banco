@@ -1,7 +1,7 @@
 <?php
 require_once "../src/fornecedor_crud.php";
 
-// Pegando da url o valor do parâmetro chamado id
+// Pegando pela URL o valor do parâmetro chamado id
 $id = $_GET['id'];
 
 // Chamamos a função, passando dados de conexão e o id do fornecedor a ser buscado

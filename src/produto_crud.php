@@ -30,3 +30,11 @@ function inserirProduto($conexao, $nome_produto, $desc_produto, $preco, $quantid
 
     $consulta-> execute();
 }
+
+function buscarProdutoPorId($conexao, $id){
+    $sql = "SELECT * FROM produtos WHERE id = :id";
+    $consulta = $conexao-> prepare($sql);
+    $consulta->bindValue(":id", $id);
+    $consulta->execute();
+    return $consulta->fetch();
+};

@@ -1,5 +1,11 @@
 <?php
 require_once "../src/fornecedor_crud.php";
+require_once "../src/produto_crud.php";
+
+//pegando parametro ID com GET (pega pela URL)
+$id = $_GET['id'];
+
+$produto = buscarProdutoPorId($conexao, $id);
 
 $fornecedores = buscarFornecedores($conexao);
 ?>
@@ -19,26 +25,30 @@ $fornecedores = buscarFornecedores($conexao);
     <h1>Editar Produto</h1>
 
     <form action="" method="post">
+        <input type="hidden" name="id" value="<?= $produto['id'] ?>">
+
+
         <div>
             <label for="nome">Nome:</label>
             <!-- atributo required indica um campo obrigatório -->
-            <input type="text" name="nome" id="nome" required>
+            <input value="<?= $produto['nome'] ?>" type="text" name="nome" id="nome" required>
         </div>
 
         <div>
             <label for="descricao">Descrição</label>
-            <textarea name="descricao" id="descricao" rows="5"></textarea>
+            <!-- não de enter ou identação dentro da tag textarea, pois os espaços vão aparecer se fizer isso. Portanto, deixe tudo na mesma linha -->
+            <textarea name="descricao" id="descricao" rows="5"><?= $produto['descricao'] ?></textarea>
         </div>
 
         <div>
             <label for="preco">Preço:</label>
             <!-- atributo required indica um campo obrigatório -->
-            <input type="number" name="preco" id="preco" required min="0" step="0.01">
+            <input value="<?= $produto['preco'] ?>" type="number" name="preco" id="preco" required min="0" step="0.01">
         </div>
 
         <div>
             <label for="quantidade">Quantidade:</label>
-            <input type="number" name="quantidade" id="quantidade" required min="0">
+            <input value="<?= $produto['quantidade'] ?>" type="number" name="quantidade" id="quantidade" required min="0">
         </div>
 
         <div>
