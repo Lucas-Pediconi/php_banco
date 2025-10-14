@@ -6,8 +6,25 @@ require_once "../src/produto_crud.php";
 $id = $_GET['id'];
 
 $produto = buscarProdutoPorId($conexao, $id);
-
 $fornecedores = buscarFornecedores($conexao);
+
+if( $_SERVER['REQUEST_METHOD'] === 'POST' ){
+   
+    $nome = $_POST['nome'];
+    $descricao = $_POST['descricao'];
+    $preco = $_POST['preco'];
+    $quantidade = $_POST['quantidade'];
+    $fornecedor_id = $_POST['fornecedor'];
+
+    atualizarProduto($conexao, $id, $nome, $descricao, $preco, $quantidade, $fornecedor_id);
+
+    header("location:listar.php");
+
+    exit;
+};
+
+
+
 ?>
 
 
@@ -59,7 +76,12 @@ $fornecedores = buscarFornecedores($conexao);
                 <option value=""></option>
 
                 <?php foreach ($fornecedores as $fornecedor): ?>
-                    <option value="<?= $fornecedor['id'] ?>">
+
+                    <!-- Logica da condicional abaixo é: 
+                    Se o ID do fornecedor daqui da lista de opções for IGUAL ao fornecedor do produto que escolhemos editar, então faã com que fique selecionado. Caso contrario, nçao faça nada. -->
+
+                    <option value="<?= $fornecedor['id'] ?>"
+                    <?=$fornecedor['id'] === $produto['fornecedor_id']? 'selected' : '' ?>>
                         <?= $fornecedor['nome'] ?>
                     </option>
                 <?php endforeach; ?>
